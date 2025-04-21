@@ -20,7 +20,7 @@
 - name: dearmor cisofy signing key
   become: true
   ansible.builtin.command: >-
-    gpg --dearmor -o /usr/share/keyrings/cisofy-archive-keyring.gpg
+    gpg --dearmor --batch --yes -o /usr/share/keyrings/cisofy-archive-keyring.gpg
     /usr/share/keyrings/cisofy-archive-keyring.asc
   args:
     creates: /usr/share/keyrings/cisofy-archive-keyring.gpg
