@@ -1,3 +1,11 @@
+    - name: ufw - preemptively allow default SSH port
+      become: true
+      community.general.ufw:
+        rule: limit
+        direction: in
+        to_port: 22
+      notify: "firewall : restart ufw service"
+
     - name: ufw - preemptively allow new SSH port
       become: true
       community.general.ufw:
@@ -67,14 +75,15 @@
         - { regexp: '^ClientAliveInterval', line: 'ClientAliveInterval 300'}
         - { regexp: '^ListenAddress', line: 'ListenAddress 0.0.0.0'}
         - { regexp: '^LoginGraceTime', line: 'LoginGraceTime 30'}
-        - { regexp: '^MaxAuthTries', line: 'MaxAuthTries 2'}
+        - { regexp: '^MaxAuthTries', line: 'MaxAuthTries 5'}
         - { regexp: '^MaxSessions', line: 'MaxSessions 2'}
         - { regexp: '^MaxStartups', line: 'MaxStartups 2'}
         - { regexp: '^PasswordAuthentication', line: 'PasswordAuthentication no'}
-        - { regexp: '^Port', line: 'Port {{ ssh_port }}'}
         - { regexp: '^PermitRootLogin', line: 'PermitRootLogin no'}
         - { regexp: '^X11Forwarding', line: 'X11Forwarding no'}
         - { regexp: '^Subsystem', line: 'Subsystem sftp  internal-sftp -f AUTHPRIV -l INFO'}
+        # If present (during new-machine setup), leave port 22 alone as a safety measure
+        - { regexp: '^Port (?!22$)', line: 'Port {{ ssh_port }}'}
       notify: restart ssh service
 
     - name: remove short diffie diffie-hellman
