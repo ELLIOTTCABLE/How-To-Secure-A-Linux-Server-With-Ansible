@@ -77,7 +77,7 @@
         - { regexp: '^LoginGraceTime', line: 'LoginGraceTime 30'}
         - { regexp: '^MaxAuthTries', line: 'MaxAuthTries 5'}
         - { regexp: '^MaxSessions', line: 'MaxSessions 2'}
-        - { regexp: '^MaxStartups', line: 'MaxStartups 2'}
+        - { regexp: '^MaxStartups', line: 'MaxStartups 10:30:60'}
         - { regexp: '^PasswordAuthentication', line: 'PasswordAuthentication no'}
         - { regexp: '^PermitRootLogin', line: 'PermitRootLogin no'}
         - { regexp: '^X11Forwarding', line: 'X11Forwarding no'}
