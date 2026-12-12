@@ -78,6 +78,7 @@
         - { regexp: '^MaxAuthTries', line: 'MaxAuthTries 5'}
         - { regexp: '^MaxSessions', line: 'MaxSessions 2'}
         - { regexp: '^MaxStartups', line: 'MaxStartups 10:30:60'}
+        - { regexp: '^PerSourceMaxStartups', line: 'PerSourceMaxStartups 3'}
         - { regexp: '^PasswordAuthentication', line: 'PasswordAuthentication no'}
         - { regexp: '^PermitRootLogin', line: 'PermitRootLogin no'}
         - { regexp: '^X11Forwarding', line: 'X11Forwarding no'}
